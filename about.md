@@ -37,6 +37,11 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in
 all copies or substantial portions of the Software.
 
+## 404 page
+Cat as a service
+
+// note: find something else? I could porbably code it myself (only missing a server then).
+
 ---
 {: data-content="footnotes"}
 

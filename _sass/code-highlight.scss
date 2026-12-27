@@ -1,0 +1,113 @@
+// Catppuchin my love
+@mixin dark-appearance{
+//     Tis is only used for code highlights.
+//     Could prob better use more descriptive names
+//     But we got better things todo
+    --red: #f38ba8;
+    --green: #a6e3a1;
+    --blue: #89b4fa;
+    --white: #cdd6f4;
+    --yellow: #f9e2af;
+    --comment: #a6adc8;
+    --maroon: #eba0ac;
+    --mauve: #cba6f7;
+    --orange: #fab387;
+}
+
+@mixin light-mode{
+    --red: #d20f39;
+    --green: #40a02b;
+    --blue: #1e66f5;
+    --white: #4c4f69;
+    --yellow: #df8e1d;
+    --comment: #6c6f85;
+    --maroon: #e64553;
+    --mauve: #8839ef;
+    --orange: #fe640b;
+
+}
+
+body[a="dark"] { @include dark-appearance; }
+body[a="light"] { @include light-mode; }
+
+
+@media (prefers-color-scheme: dark) {
+    body[a="auto"] { @include dark-appearance; }
+}
+
+@media (prefers-color-scheme: light) {
+    body[a="auto"] { @include light-mode; }
+}
+
+
+code {
+    color: var(--white);
+}
+
+.s1 { // string in ''
+    color: var(--green);
+}
+
+.s2 { // String in ""
+    color: var(--green);
+}
+
+.s { // String, default
+    color: var(--green);
+}
+
+.sc { // String refering to single characters. Like '' in nim.
+    color: var(--green);
+}
+
+.se { //String escaped characters
+    color: var(--maroon);
+}
+
+.c1 { // Comments
+    color: var(--comment);
+}
+.c { // Also comments?
+    color: var(--comment);
+}
+
+.n { // seems to be intended as name. Used for a lot.
+    color: var(--white);
+}
+
+.nb { // Name 🅱️ommand? Used for commmands as foar as i can see.
+    color: var(--orange);
+}
+
+.k { // Stuff like `import` `var` and `def`
+    color: var(--mauve);
+}
+
+.o { // `[]`, `/` and `=`
+    color: var(--red);
+}
+
+.ow { // `or` and `and`
+    color: var(--mauve);
+}
+
+.nf { // name of a defined function, functions that are used come up as .n
+    color: var(--blue);
+}
+
+.nt { // Shell flags.
+    color: var(--yellow);
+}
+
+.p { // brackets like `()` and `:`
+    color: var(--red);
+}
+
+.kt { // definitions like `string` and `seq`
+    color: var(--mauve);
+}
+
+.kp { // `true` and `false`
+    color: var(--red);
+}
+

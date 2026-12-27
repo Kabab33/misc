@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Jekyll completion for fish</title><link type="application/atom+xml" rel="alternate" href="https://misc.kabab33.nl/feed.xml" title="misc.kabab33.nl" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.css" integrity="sha384-OH8qNTHoMMVNVcKdKewlipV4SErXqccxxlg6HC9Cwjr5oZu2AdBej1TndeCirael" crossorigin="anonymous">
+
+</head>
+<body a="auto">
+    <main class="page-content" aria-label="Content">
+      <div class="w">
+        <a href="/">..</a><article>
+  <p class="post-meta">
+    <time datetime="2026-12-27 00:00:00 +0100">2026-12-27</time>
+  </p>
+  
+  <h1>Jekyll completion for fish</h1>
+
+  <p>Nothing much here for now. Mainly spend time setting up this whole site.<br />
+Anyway here is my (terrible very-no-optimised) completions for jekyll in fish:</p>
+
+<p><a href="/assets/dl/jekyll.fish">jekyll.fish</a></p>
+
+<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+<span class="c"># Fish completion for jekyll.</span>
+<span class="c"># Technicaly under the same licence as jekyll since the help text is copied.</span>
+<span class="c"># I don't give a fuck bout this. Original by Kabab33 &lt;kabab33@kabab33.nl&gt;, lmk if needs updating. I would porbably not realise on my end.</span>
+
+<span class="nb">complete </span>jekyll <span class="nt">-f</span>
+
+<span class="c"># The randomness of finishing sentences with a `.` is concistent wth the help</span>
+<span class="c"># Made for jekyll 4.4.1</span>
+
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-s</span> h <span class="nt">-l</span> <span class="nb">help</span> <span class="nt">-d</span> <span class="s2">"Show the help message"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-s</span> v <span class="nt">-l</span> version <span class="nt">-d</span> <span class="s2">"Print the name and version"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-l</span> profile <span class="nt">-d</span> <span class="s2">"Generate a Liquid rendering profile"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-s</span> t <span class="nt">-l</span> trace <span class="nt">-d</span> <span class="s2">"Show the full backtrace when an error occurs"</span>
+
+
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-s</span> s <span class="nt">-l</span> <span class="nb">source</span> <span class="nt">-d</span> <span class="s2">"Source directory (defaults to ./)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-s</span> d <span class="nt">-l</span> destination <span class="nt">-d</span> <span class="s2">"Destination directory (defaults to ./_site)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-s</span> p <span class="nt">-l</span> plugins <span class="nt">-d</span> <span class="s2">"Plugins directory (defaults to ./_plugins)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-l</span> layouts <span class="nt">-d</span> <span class="s2">"Layouts directory (defaults to ./_layouts)"</span>
+
+
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> __fish_use_subcommand <span class="nt">-a</span> compose <span class="c"># The help messages shows no description. So we neither.</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> __fish_use_subcommand <span class="nt">-a</span> docs
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> __fish_use_subcommand <span class="nt">-a</span> import
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> __fish_use_subcommand <span class="nt">-a</span> <span class="s2">"build b"</span> <span class="nt">-d</span> <span class="s2">"Build your site"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> __fish_use_subcommand <span class="nt">-a</span> clean <span class="nt">-d</span> <span class="s2">"Clean the site (removes site output and metadata file) without building."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-n</span> __fish_use_subcommand <span class="nt">-a</span> new <span class="nt">-d</span> <span class="s2">"Creates a new Jekyll site scaffold in PATH"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-n</span> __fish_use_subcommand <span class="nt">-a</span> new-theme <span class="nt">-d</span> <span class="s2">"Creates a new Jekyll theme scaffold"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> __fish_use_subcommand <span class="nt">-a</span> <span class="s2">"serve server s"</span> <span class="nt">-d</span> <span class="s2">"Serve your site locally"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> __fish_use_subcommand <span class="nt">-a</span> <span class="s2">"doctor hyde"</span> <span class="nt">-d</span> <span class="s2">"Search site and print specific deprecation warnings"</span>
+
+<span class="c"># BUG: Subcommands infinitly chooseable?</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> __fish_use_subcommand <span class="nt">-a</span> <span class="nb">help</span> <span class="nt">-d</span> <span class="s2">"Show the help message, optionally for a given subcommand."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from help"</span> <span class="nt">-a</span> compose <span class="nt">-d</span> <span class="s2">"Show the help message for compose."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from help"</span> <span class="nt">-a</span> docs <span class="nt">-d</span> <span class="s2">"Show the help message for docs."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from help"</span> <span class="nt">-a</span> import <span class="nt">-d</span> <span class="s2">"Show the help message for import."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from help"</span> <span class="nt">-a</span> build <span class="nt">-d</span> <span class="s2">"Show the help message for build."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from help"</span> <span class="nt">-a</span> clean <span class="nt">-d</span> <span class="s2">"Show the help message for clean."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from help"</span> <span class="nt">-a</span> new <span class="nt">-d</span> <span class="s2">"Show the help message for new."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from help"</span> <span class="nt">-a</span> new-theme <span class="nt">-d</span> <span class="s2">"Show the help message for new-theme."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from help"</span> <span class="nt">-a</span> serve <span class="nt">-d</span> <span class="s2">"Show the help message for serve."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from help"</span> <span class="nt">-a</span> doctor <span class="nt">-d</span> <span class="s2">"Show the help message for doctor."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from help"</span> <span class="nt">-a</span> <span class="nb">help</span> <span class="nt">-d</span> <span class="s2">"Show the help message for help."</span>
+
+
+<span class="c"># Build &amp; clean spesific</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-s</span> b <span class="nt">-l</span> baseurl <span class="nt">-d</span> <span class="s2">"Serve the website from the given base URL"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-l</span> config <span class="nt">-d</span> <span class="s2">"Custom configuration file"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-s</span> s <span class="nt">-l</span> <span class="nb">source</span> <span class="nt">-d</span> <span class="s2">"Custom source directory"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-l</span> future <span class="nt">-d</span> <span class="s2">"Publishes posts with a future date"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-l</span> limit_posts <span class="nt">-d</span> <span class="s2">"Limits the number of posts to parse and publish"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-s</span> w <span class="nt">-l</span> watch <span class="nt">-d</span> <span class="s2">"Watch for changes and rebuild"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-l</span> no-watch <span class="nt">-d</span> <span class="s2">"Do not watch for changes and rebuild"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-l</span> force_polling <span class="nt">-d</span> <span class="s2">"Force watch to use polling"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-l</span> lsi <span class="nt">-d</span> <span class="s2">"Use LSI for improved related posts"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-s</span> D <span class="nt">-l</span> drafts <span class="nt">-d</span> <span class="s2">"Render posts in the _drafts folder"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-l</span> unpublished <span class="nt">-d</span> <span class="s2">"Render posts that were marked as unpublished"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-l</span> disable-disk-cache <span class="nt">-d</span> <span class="s2">"Disable caching to disk in non-safe mode"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-s</span> q <span class="nt">-l</span> quiet <span class="nt">-d</span> <span class="s2">"Silence output."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-s</span> V <span class="nt">-l</span> verbose <span class="nt">-d</span> <span class="s2">"Print verbose output."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-s</span> I <span class="nt">-l</span> incremental <span class="nt">-d</span> <span class="s2">"Enable incremental rebuild."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-l</span> strict_front_matter <span class="nt">-d</span> <span class="s2">"Fail if errors are present in front matter"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-l</span> safe <span class="nt">-d</span> <span class="s2">"Safe mode (defaults to false)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-l</span> layouts <span class="nt">-d</span> <span class="s2">"Layouts directory (defaults to ./_layouts)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from build; or __fish_seen_subcommand_from b; or __fish_seen_subcommand_from clean"</span> <span class="nt">-s</span> t <span class="nt">-l</span> trace <span class="nt">-d</span> <span class="s2">"Show the full backtrace when an error occurs"</span>
+
+
+<span class="c"># Compose spesific, jea repeats.</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from compose"</span> <span class="nt">-l</span> safe <span class="nt">-d</span> <span class="s2">"Safe mode (defaults to false)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from compose"</span> <span class="nt">-l</span> layouts <span class="nt">-d</span> <span class="s2">"Layouts directory (defaults to ./_layouts)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from compose; or __fish_seen_subcommand_from help"</span> <span class="nt">-s</span> t <span class="nt">-l</span> trace <span class="nt">-d</span> <span class="s2">"Show the full backtrace when an error occurs"</span>
+
+<span class="c"># Doctor only</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from doctor; or __fish_seen_subcommand_from hyde; or __fish_seen_subcommand_from help"</span> <span class="nt">-s</span> t <span class="nt">-l</span> trace <span class="nt">-d</span> <span class="s2">"Show the full backtrace when an error occurs"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from doctor; or __fish_seen_subcommand_from hyde"</span> <span class="nt">-l</span> safe <span class="nt">-d</span> <span class="s2">"Safe mode (defaults to false)"</span>
+
+<span class="c"># Import only</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from import"</span> <span class="nt">-l</span> safe <span class="nt">-d</span> <span class="s2">"Safe mode (defaults to false)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from import"</span> <span class="nt">-l</span> layouts <span class="nt">-d</span> <span class="s2">"Layouts directory (defaults to ./_layouts)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from import"</span> <span class="nt">-s</span> t <span class="nt">-l</span> trace <span class="nt">-d</span> <span class="s2">"Show the full backtrace when an error occurs"</span>
+
+<span class="c"># Docs only</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from docs"</span> <span class="nt">-l</span> safe <span class="nt">-d</span> <span class="s2">"Safe mode (defaults to false)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from docs"</span> <span class="nt">-s</span> t <span class="nt">-l</span> trace <span class="nt">-d</span> <span class="s2">"Show the full backtrace when an error occurs"</span>
+
+<span class="c"># New only</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from new"</span> <span class="nt">-l</span> safe <span class="nt">-d</span> <span class="s2">"Safe mode (defaults to false)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from new"</span> <span class="nt">-s</span> t <span class="nt">-l</span> trace <span class="nt">-d</span> <span class="s2">"Show the full backtrace when an error occurs"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from new"</span> <span class="nt">-l</span> force <span class="nt">-d</span> <span class="s2">"Force creation even if PATH already exists"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from new"</span> <span class="nt">-l</span> blank <span class="nt">-d</span> <span class="s2">"Creates scaffolding but with empty files"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from new"</span> <span class="nt">-l</span> skip-bundle <span class="nt">-d</span> <span class="s2">"Skip 'bundle install'"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from new"</span> <span class="nt">-l</span> layouts <span class="nt">-d</span> <span class="s2">"Layouts directory (defaults to ./_layouts)"</span>
+
+
+<span class="c"># New-theme</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from new-theme"</span> <span class="nt">-l</span> code-of-conduct <span class="nt">-s</span> c <span class="nt">-d</span> <span class="s2">"Include a Code of Conduct. (defaults to false)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from new-theme"</span> <span class="nt">-s</span> t <span class="nt">-l</span> trace <span class="nt">-d</span> <span class="s2">"Show the full backtrace when an error occurs"</span>
+
+<span class="c"># serve</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> safe <span class="nt">-d</span> <span class="s2">"Safe mode (defaults to false)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> layouts <span class="nt">-d</span> <span class="s2">"Layouts directory (defaults to ./_layouts)"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> t <span class="nt">-l</span> trace <span class="nt">-d</span> <span class="s2">"Show the full backtrace when an error occurs"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> config <span class="nt">-d</span> <span class="s2">"Custom configuration file"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> future <span class="nt">-d</span> <span class="s2">"Publishes posts with a future date"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> limit_posts <span class="nt">-d</span> <span class="s2">"Limits the number of posts to parse and publish"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> w <span class="nt">-l</span> watch <span class="nt">-d</span> <span class="s2">"Watch for changes and rebuild"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> no-watch <span class="nt">-d</span> <span class="s2">"Do not watch for changes and rebuild"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> b <span class="nt">-l</span> baseurl <span class="nt">-d</span> <span class="s2">"Serve the website from the given base URL"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> b <span class="nt">-l</span> force_polling <span class="nt">-d</span> <span class="s2">"Force watch to use polling"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> lsi <span class="nt">-d</span> <span class="s2">"Use LSI for improved related posts"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> D <span class="nt">-l</span> drafts <span class="nt">-d</span> <span class="s2">"Render posts in the _drafts folder"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> unpublished <span class="nt">-d</span> <span class="s2">"Render posts that were marked as unpublished"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> disable-disk-cache <span class="nt">-d</span> <span class="s2">"Disable caching to disk in non-safe mode"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> q <span class="nt">-l</span> quiet <span class="nt">-d</span> <span class="s2">"Silence output."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> V <span class="nt">-l</span> verbose <span class="nt">-d</span> <span class="s2">"Print verbose output."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> I <span class="nt">-l</span> incremental <span class="nt">-d</span> <span class="s2">"Enable incremental rebuild."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> strict_front_matter <span class="nt">-d</span> <span class="s2">"Fail if errors are present in front matter"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-F</span> <span class="nt">-r</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> ssl-cert <span class="nt">-d</span> <span class="s2">"X.509 (SSL) certificate."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> H <span class="nt">-l</span> host <span class="nt">-d</span> <span class="s2">"Host to bind to"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> o <span class="nt">-l</span> open-url <span class="nt">-d</span> <span class="s2">"Launch your site in a browser"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> B <span class="nt">-l</span> detach <span class="nt">-d</span> <span class="s2">"Run the server in the background"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> ssl-key <span class="nt">-d</span> <span class="s2">"X.509 (SSL) Private Key."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> P <span class="nt">-l</span> port <span class="nt">-d</span> <span class="s2">"Port to listen on"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> show-dir-listing <span class="nt">-d</span> <span class="s2">"Show a directory listing instead of loading your index file."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> skip-initial-build <span class="nt">-d</span> <span class="s2">"Skips the initial site build which occurs before the server is started."</span>
+<span class="nb">complete </span>jekyll <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-s</span> l <span class="nt">-l</span> livereload <span class="nt">-d</span> <span class="s2">"Use LiveReload to automatically refresh browsers"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> livereload-ignore <span class="nt">-d</span> <span class="s2">"GLOB1[,GLOB2[,...]]  Files for LiveReload to ignore. Remember to quote the values so your shell won't expand them"</span> <span class="c"># Using -F here would only work for one file. I think.</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> livereload-min-delay <span class="nt">-d</span> <span class="s2">"Minimum reload delay in seconds"</span>
+<span class="nb">complete </span>jekyll <span class="nt">-x</span> <span class="nt">-n</span> <span class="s2">"__fish_seen_subcommand_from s; or __fish_seen_subcommand_from serve; or __fish_seen_subcommand_from server"</span> <span class="nt">-l</span> livereload-max-delay <span class="nt">-d</span> <span class="s2">"Maximum reload delay in seconds"</span>
+</code></pre></div></div>
+
+</article>
+      </div>
+    </main>
+  </body>
+</html>

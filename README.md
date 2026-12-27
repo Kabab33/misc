@@ -4,5 +4,5 @@ The main stuff will probably be some code snippets. Might also post fixes to my 
 I'll see what comes up!
 
 ## This branch
-This branch is NOT kept up-to-date. It is only here because I don't wanna use many github actions.
+This branch is NOT kept up-to-date. It is only here because I don't wanna use github actions.
 It is the build version of the main branch.

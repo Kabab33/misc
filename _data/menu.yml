@@ -3,6 +3,9 @@
 
 entries:
 
+  - title: <-- Back to kabab33.nl
+    url: "https://kabab33.nl"
+
   - title: Posts
     post_list:
       limit: 5
